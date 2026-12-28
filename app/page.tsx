@@ -9,22 +9,22 @@ const repository = "https://github.com/Pritamawatade/news-agent";
 const steps = [
   {
     title: "Find stories",
-    description: "Firecrawl searches the past two days for launches, funding, research and more.",
+    description: "Firecrawl searches eight topics, from AI launches to layoffs, across the past two days. The bot gives trusted sources priority.",
     source: "firecrawl",
   },
   {
     title: "Remove repeats",
-    description: "SQLite helps the bot skip familiar links and spot similar headlines across outlets.",
+    description: "The bot compares links and headline keywords with 30 days of history in news.db. Two outlets covering the same launch can become one story.",
     source: "db",
   },
   {
     title: "Score and summarize",
-    description: "A Groq-hosted model checks sources and facts, then summarizes stories that score 7 or higher.",
+    description: "The bot reads up to five articles and can use search excerpts from trusted sites. A model on Groq rates credibility and summarizes stories scoring at least 7 out of 10.",
     source: "agent",
   },
   {
     title: "Send to Telegram",
-    description: "Get one digest with summaries, scores and source links. The bot stays quiet if nothing qualifies.",
+    description: "Telegram delivers one message to your chosen chat with a summary, score and source link for each story. If nothing qualifies, the bot skips the digest.",
     source: "telegram",
   },
 ];
@@ -66,8 +66,8 @@ function Hero() {
         <div className="tag"><Code2 size={17} aria-hidden="true" /> Open-source Telegram bot</div>
         <h1>Tech &amp; AI news,<br />straight to you<span>.</span></h1>
         <p>
-          News Agent finds the biggest stories, removes duplicates, and sends a
-          scored digest to Telegram every six hours.
+          Run News Agent on your computer or a server. It checks for fresh tech
+          and AI news every six hours and sends one digest to your Telegram chat.
         </p>
         <div className="actions">
           <a className="button primary" href="#digest">
@@ -89,6 +89,10 @@ function Workflow() {
   return (
     <section className="container workflow" id="how-it-works" aria-labelledby="workflow-title">
       <h2 id="workflow-title">How it works</h2>
+      <p className="workflow-intro">
+        Each scheduled check runs the same steps as <code>/whatsnew</code>.
+        Send that command to your bot anytime to search for new stories right away.
+      </p>
       <ol>
         {steps.map((step, index) => (
           <li key={step.title}>

@@ -236,6 +236,12 @@ h1 span {
   padding-block: 64px 78px;
 }
 
+.workflow .workflow-intro {
+  max-width: 40rem;
+  margin-top: 18px;
+  font-size: 1.1rem;
+}
+
 .workflow ol {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

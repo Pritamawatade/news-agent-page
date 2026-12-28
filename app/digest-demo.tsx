@@ -64,7 +64,7 @@ export function DigestDemo() {
           </div>
           <details>
             <summary>How does scoring work?</summary>
-            <p>The model looks at the source’s reputation and concrete details such as dates and figures. It keeps stories rated at least 7 out of 10.</p>
+            <p>The score estimates how credible a story is. The model weighs the source’s reputation and details like dates and figures. For example, a company announcement with a release date gives it more evidence than an unsourced rumor.</p>
           </details>
         </div>
         <div className="chat" aria-live="polite" aria-atomic="true">
@@ -78,7 +78,7 @@ export function DigestDemo() {
             ) : (
               <>
                 <strong>Tech &amp; AI News Agent</strong>
-                <p>Send /whatsnew to fetch fresh tech news right now. I also send a digest every six hours.</p>
+                <p>Send /whatsnew to fetch fresh tech news right now. I also check for news every six hours.</p>
                 <p>I track model and product launches, funding, IPOs, mergers, leadership changes, layoffs, breakthroughs and industry reports.</p>
               </>
             )}
