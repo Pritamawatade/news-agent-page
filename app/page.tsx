@@ -114,25 +114,68 @@ function Setup() {
     <section className="container setup" id="setup" aria-labelledby="setup-title">
       <div>
         <h2 id="setup-title">Run your own bot</h2>
-        <p>Install Bun and create a Telegram bot with BotFather. You’ll also need API keys for Firecrawl and Groq.</p>
+        <p>
+          You’ll need Git, <a href="https://bun.com/docs/installation">Bun</a> and a Telegram account.
+          Run the commands in your terminal and keep your keys and bot token private in <code>.env</code>.
+        </p>
         <a className="button secondary" href={`${repository}#setup-full-walkthrough`}>
           <Code2 size={20} aria-hidden="true" /> Read the setup guide
         </a>
       </div>
       <ol className="instructions">
         <li>
-          <h3>Clone the repository and install dependencies</h3>
-          <CopyCommand command={`git clone ${repository}.git\ncd news-agent\nbun install`} />
+          <h3>Download News Agent</h3>
+          <CopyCommand command={`git clone ${repository}.git\ncd news-agent\nbun install\ncp .env.example .env`} />
+          <p>Open <code>.env</code> in the <code>news-agent</code> folder. Replace the sample values as you go.</p>
         </li>
         <li>
-          <h3>Configure your credentials</h3>
-          <CopyCommand command="cp .env.example .env" />
-          <p>Fill in the two API keys, Telegram bot token and owner chat ID in <code>.env</code>.</p>
+          <h3>Add your search and AI keys</h3>
+          <p>
+            Sign in to <a href="https://www.firecrawl.dev/">Firecrawl</a> and the{" "}
+            <a href="https://console.groq.com/">Groq console</a>. Open API Keys in each dashboard
+            and create a key. Paste them after <code>FIRECRAWL_API_KEY=</code> and <code>GROQ_API_KEY=</code> respectively.
+          </p>
+        </li>
+        <li>
+          <h3>Create a Telegram bot</h3>
+          <p>
+            Open <a href="https://t.me/BotFather">@BotFather</a> in Telegram and send <code>/newbot</code>.
+            Choose a display name, then a unique username ending in <code>bot</code>, such as <code>my_tech_news_bot</code>.
+          </p>
+          <p>Copy the token BotFather sends you and paste it after <code>TELEGRAM_BOT_TOKEN=</code>.</p>
+        </li>
+        <li>
+          <h3>Connect your private chat</h3>
+          <p>
+            Follow the link BotFather gives you to <strong>your new bot</strong> and tap <strong>Start</strong>.
+            This lets the bot send you messages.
+          </p>
+          <p>
+            Open <a href="https://t.me/userinfobot">@userinfobot</a> with the same Telegram account
+            and tap <strong>Start</strong>. Copy the numeric ID it replies with into <code>TELEGRAM_CHAT_ID</code> and
+            save <code>.env</code>. This is the only chat that can request news.
+          </p>
+        </li>
+        <li>
+          <h3>Test delivery</h3>
+          <CopyCommand command="bun run test-telegram" />
+          <p>Look for “Tech &amp; AI News agent connected!” in your bot’s chat.</p>
+          <details>
+            <summary>What if the message doesn’t arrive?</summary>
+            <p>For “chat not found”, tap Start in your bot’s chat and check the numeric ID. For “Unauthorized”, copy the token again from BotFather. Save <code>.env</code> and retry the test.</p>
+          </details>
         </li>
         <li>
           <h3>Start the bot</h3>
           <CopyCommand command="bun run listen" />
-          <p>Keep this process running to receive scheduled digests and use <code>/whatsnew</code>.</p>
+          <p>
+            Keep this process running. Once the terminal says “listening”, send <code>/whatsnew</code> to
+            your bot for an immediate search. The first scheduled check runs six hours after startup by default.
+          </p>
+          <details>
+            <summary>Why did I get a reply but no digest?</summary>
+            <p>The bot acknowledges your request before searching. If it finds no new stories that pass the credibility check, it skips the digest. Check the terminal for the search results.</p>
+          </details>
         </li>
       </ol>
     </section>
